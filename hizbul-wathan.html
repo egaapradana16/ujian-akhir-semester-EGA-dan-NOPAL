@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f1">
+  <meta name="description" content="Gerakan Kepanduan Hizbul Wathan MA 1 Paciran. Membentuk pandu yang beriman, tangguh, dan siap berlomba dalam kebaikan.">
+  <title>Hizbul Wathan | MA 1 Paciran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.468.0/font/lucide.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f7f1;
+      --surface: #ffffff;
+      --ink: #17241e;
+      --muted: #66736b;
+      --green: #0e7657;
+      --green-dark: #084632;
+      --mint: #dff3e9;
+      --line: #dce5dc;
+      --gold: #e8ad3d;
+      --coral: #c45d43;
+      --shadow: 0 22px 60px rgba(27, 55, 39, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.65; }
+    body.dark {
+      color-scheme: dark;
+      --paper: #101a16;
+      --surface: #17251e;
+      --ink: #edf4ee;
+      --muted: #a4b3a8;
+      --green: #60c59c;
+      --green-dark: #a2e3c4;
+      --mint: #203d30;
+      --line: #304337;
+      --gold: #efbd5d;
+      --coral: #ee9278;
+      --shadow: 0 22px 60px rgba(0, 0, 0, .28);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .shell { width: min(1190px, calc(100% - 56px)); margin-inline: auto; }
+    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(16px); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: max-content; }
+    .brand-mark { width: 42px; height: 42px; object-fit: contain; }
+    .brand-name { display: block; font: 800 15px/1.1 "Manrope", sans-serif; letter-spacing: 0; }
+    .brand-sub { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-actions { display: flex; gap: 8px; }
+    .icon-button { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); cursor: pointer; transition: transform .2s, border-color .2s; }
+    .icon-button:hover { transform: translateY(-2px); border-color: var(--green); }
+    .icon-button i { font-size: 17px; }
+    .menu-button { display: none; }
+    .search-panel { display: none; padding: 0 0 16px; }
+    .search-panel.open { display: block; }
+    .search-wrap { position: relative; }
+    .search-wrap i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .search-wrap input { width: 100%; padding: 13px 15px 13px 43px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); outline: none; }
+    .search-wrap input:focus { border-color: var(--green); }
+    .hero { display: grid; grid-template-columns: 1.03fr .97fr; gap: 44px; align-items: center; min-height: 680px; padding-block: 48px 66px; }
+    .hero-copy { padding: 24px 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { width: 24px; height: 2px; content: ""; background: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 670px; margin: 22px 0 18px; font: 800 clamp(44px, 5vw, 70px)/1.04 "Manrope", sans-serif; letter-spacing: 0; }
+    h1 span { color: var(--green); }
+    .hero-lead { max-width: 570px; color: var(--muted); font-size: 17px; line-height: 1.8; }
+    .verse { display: flex; flex-direction: column; gap: 2px; max-width: 505px; margin: 26px 0 28px; padding: 16px 21px; border-left: 3px solid var(--gold); background: var(--mint); }
+    .verse strong { color: var(--green-dark); font-family: "Manrope", sans-serif; font-size: 21px; font-weight: 700; }
+    .verse small { color: var(--muted); font-size: 11px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid var(--green); background: var(--green); color: #fff; font-size: 12px; font-weight: 800; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+    .button.secondary:hover { border-color: var(--green); color: var(--green); }
+    .button i { font-size: 15px; }
+    .hero-visual { position: relative; min-height: 510px; overflow: hidden; background: #d8e2d7; }
+    .hero-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% center; }
+    .hero-visual::after { position: absolute; inset: 42% 0 0; content: ""; background: linear-gradient(transparent, rgba(10, 31, 23, .74)); }
+    .image-caption { position: absolute; z-index: 1; right: 24px; bottom: 23px; left: 24px; display: flex; justify-content: space-between; align-items: end; gap: 20px; color: white; }
+    .image-caption strong { display: block; font: 700 17px "Manrope", sans-serif; }
+    .image-caption span { font-size: 11px; opacity: .8; }
+    .caption-icon { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; }
+    .caption-icon i { font-size: 19px; }
+    .quick-facts { border-block: 1px solid var(--line); background: var(--surface); }
+    .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .fact { min-height: 106px; display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-right: 1px solid var(--line); }
+    .fact:first-child { padding-left: 0; }
+    .fact:last-child { border: 0; }
+    .fact i { color: var(--green); font-size: 22px; }
+    .fact strong { display: block; font: 800 16px "Manrope", sans-serif; }
+    .fact span { display: block; color: var(--muted); font-size: 10px; }
+    .section { padding-block: 104px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 38px; }
+    .section-heading h2 { max-width: 630px; margin: 12px 0 0; font: 800 clamp(32px, 4vw, 47px)/1.12 "Manrope", sans-serif; letter-spacing: 0; }
+    .section-heading p { max-width: 355px; margin: 0; color: var(--muted); font-size: 13px; }
+    .qabilah-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .qabilah { position: relative; min-height: 270px; display: flex; flex-direction: column; justify-content: space-between; padding: 29px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+    .qabilah::after { position: absolute; right: -14px; bottom: -83px; width: 220px; height: 220px; border: 1px solid color-mix(in srgb, var(--green) 25%, transparent); border-radius: 50%; content: ""; box-shadow: 0 0 0 18px color-mix(in srgb, var(--green) 5%, transparent), 0 0 0 40px color-mix(in srgb, var(--green) 4%, transparent); }
+    .qabilah:nth-child(2)::after { border-color: color-mix(in srgb, var(--coral) 26%, transparent); box-shadow: 0 0 0 18px color-mix(in srgb, var(--coral) 5%, transparent), 0 0 0 40px color-mix(in srgb, var(--coral) 4%, transparent); }
+    .qabilah-top { display: flex; align-items: center; justify-content: space-between; }
+    .qabilah-number { color: var(--green); font: 800 12px "Manrope", sans-serif; }
+    .qabilah:nth-child(2) .qabilah-number { color: var(--coral); }
+    .qabilah-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: var(--green); }
+    .qabilah:nth-child(2) .qabilah-icon { background: color-mix(in srgb, var(--coral) 12%, var(--surface)); color: var(--coral); }
+    .qabilah-icon i { font-size: 20px; }
+    .qabilah h3 { position: relative; z-index: 1; margin: 24px 0 8px; font: 800 25px/1.2 "Manrope", sans-serif; }
+    .qabilah p { position: relative; z-index: 1; max-width: 400px; margin: 0; color: var(--muted); font-size: 13px; }
+    .qabilah-label { position: relative; z-index: 1; margin-top: 21px; color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .principles { background: var(--green-dark); color: #f2f7f2; }
+    .principles-inner { display: grid; grid-template-columns: .82fr 1.18fr; gap: 84px; align-items: center; }
+    .emblem-wrap { display: grid; min-height: 370px; place-items: center; background: radial-gradient(circle at center, rgba(255,255,255,.10), transparent 58%); }
+    .emblem { width: min(250px, 70vw); aspect-ratio: 1; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; box-shadow: 0 0 0 16px rgba(255,255,255,.045), 0 0 0 42px rgba(255,255,255,.035); }
+    .emblem img { width: 66%; height: 66%; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(0,0,0,.2)); }
+    .principles .eyebrow { color: #9bddbc; }
+    .principles .section-heading { display: block; margin-bottom: 27px; }
+    .principles .section-heading h2 { max-width: 540px; }
+    .principles .section-heading p { margin-top: 14px; color: rgba(255,255,255,.7); }
+    .promise-list { margin: 0; padding: 0; list-style: none; counter-reset: promise; }
+    .promise-list li { display: grid; grid-template-columns: 42px 1fr; gap: 12px; padding: 15px 0; border-top: 1px solid rgba(255,255,255,.19); counter-increment: promise; }
+    .promise-list li::before { content: "0" counter(promise); color: #eab84d; font: 800 12px "Manrope", sans-serif; }
+    .promise-list strong { display: block; font: 700 14px "Manrope", sans-serif; }
+    .promise-list span { display: block; margin-top: 3px; color: rgba(255,255,255,.68); font-size: 11px; }
+    .achievement { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 430px; background: var(--surface); }
+    .achievement-photo { position: relative; min-height: 380px; overflow: hidden; background: #dbe3da; }
+    .achievement-photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+    .achievement-copy { display: flex; flex-direction: column; justify-content: center; padding: 45px; }
+    .tag { width: fit-content; margin-bottom: 17px; padding: 6px 10px; background: #fff0cf; color: #75530d; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    body.dark .tag { background: #55431f; color: #ffe2a2; }
+    .achievement-copy h3 { margin: 0 0 14px; font: 800 28px/1.2 "Manrope", sans-serif; }
+    .achievement-copy > p { margin: 0; color: var(--muted); font-size: 13px; }
+    .award-list { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 26px; }
+    .award { padding-top: 12px; border-top: 1px solid var(--line); }
+    .award strong { display: block; color: var(--green); font: 800 17px "Manrope", sans-serif; }
+    .award span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .gallery { display: grid; grid-template-columns: 1.15fr .85fr; grid-template-rows: 220px 220px; gap: 14px; }
+    .gallery figure { position: relative; margin: 0; overflow: hidden; background: #dbe3da; }
+    .gallery figure:first-child { grid-row: span 2; }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .gallery figure:hover img { transform: scale(1.035); }
+    .gallery figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 34px 18px 15px; color: white; font: 700 12px "Manrope", sans-serif; background: linear-gradient(transparent, rgba(10, 25, 18, .72)); }
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .video-feature { overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+    .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 260px; background: #0d1712; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-caption { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 22px; }
+    .video-caption strong { display: block; font: 800 16px "Manrope", sans-serif; }
+    .video-caption span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .structure { background: var(--mint); }
+    .structure-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+    .structure-poster { position: relative; min-height: 520px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(145deg, #d9ead5 0%, #79a989 48%, #f5f2dc 100%); }
+    .structure-poster::before { position: absolute; inset: 0; content: ""; background: radial-gradient(circle at 50% 76%, rgba(245,242,220,.95) 0 15%, transparent 16%), linear-gradient(150deg, transparent 55%, rgba(17,82,57,.18)); }
+    .structure-poster-inner { position: relative; z-index: 1; width: 92%; text-align: center; }
+    .structure-poster-title { margin: 0 0 38px; color: #15583f; font: 800 clamp(28px, 4vw, 48px)/1.1 "Manrope", sans-serif; letter-spacing: .02em; }
+    .structure-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+    .structure-person { min-height: 122px; display: flex; flex-direction: column; justify-content: center; padding: 18px 10px; border: 1px solid rgba(255,255,255,.75); background: rgba(255,255,255,.72); box-shadow: 0 14px 34px rgba(27,55,39,.12); }
+    .structure-person strong { color: #fff; padding: 8px 5px; background: #176247; font: 800 15px "Manrope", sans-serif; text-transform: uppercase; }
+    .structure-person span { margin-top: 10px; color: #20372b; font: 700 12px "Manrope", sans-serif; }
+    .structure-secretary { max-width: 360px; margin-inline: auto; }
+    .role { min-height: 148px; padding: 23px 20px; background: var(--surface); }
+    .role i { color: var(--green); font-size: 19px; }
+    .role h3 { margin: 18px 0 5px; font: 800 14px "Manrope", sans-serif; }
+    .role p { margin: 0; color: var(--muted); font-size: 10px; }
+    .social-band { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-block: 38px; border-bottom: 1px solid var(--line); }
+    .social-band h2 { margin: 0 0 4px; font: 800 19px "Manrope", sans-serif; }
+    .social-band p { margin: 0; color: var(--muted); font-size: 11px; }
+    .social-link { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 12px; font-weight: 800; }
+    .footer { padding: 30px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--muted); font-size: 10px; }
+    .footer-brand { color: var(--ink); font: 800 11px "Manrope", sans-serif; }
+    .back-top { position: fixed; right: 23px; bottom: 22px; z-index: 10; width: 43px; height: 43px; display: grid; place-items: center; border: 0; background: var(--green); color: white; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
+    .back-top:hover { transform: translateY(-3px); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in-view { opacity: 1; transform: none; }
+    .no-results { display: none; padding: 22px; color: var(--muted); text-align: center; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: 10px; }
+      .hero { gap: 25px; min-height: 610px; }
+      .hero-visual { min-height: 450px; }
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .principles-inner { gap: 38px; }
+      .structure-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .shell { width: min(100% - 36px, 520px); }
+      .nav { min-height: 69px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand-name { font-size: 12px; }
+      .brand-sub { font-size: 8px; }
+      .nav-actions { gap: 6px; }
+      .icon-button { width: 38px; height: 38px; }
+      .menu-button { display: grid; }
+      .nav-links { position: absolute; top: 68px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 15px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 4px; border-bottom: 1px solid var(--line); font-size: 12px; }
+      .hero { grid-template-columns: 1fr; gap: 25px; min-height: auto; padding-block: 51px 38px; }
+      .hero-copy { padding: 0; }
+      h1 { max-width: 510px; margin-top: 17px; font-size: clamp(42px, 12vw, 61px); }
+      .hero-lead { font-size: 14px; }
+      .verse { margin-block: 21px; }
+      .hero-visual { min-height: 390px; }
+      .facts-grid { grid-template-columns: 1fr 1fr; }
+      .fact { min-height: 88px; gap: 10px; padding: 14px 9px; }
+      .fact:first-child { padding-left: 0; }
+      .fact i { font-size: 19px; }
+      .fact strong { font-size: 13px; }
+      .fact span { font-size: 9px; }
+      .section { padding-block: 72px; }
+      .section-heading { display: block; margin-bottom: 25px; }
+      .section-heading h2 { margin-top: 10px; font-size: 34px; }
+      .section-heading p { margin-top: 12px; font-size: 12px; }
+      .qabilah-grid { grid-template-columns: 1fr; gap: 12px; }
+      .qabilah { min-height: 225px; padding: 23px; }
+      .qabilah h3 { font-size: 22px; }
+      .principles-inner { grid-template-columns: 1fr; gap: 13px; }
+      .emblem-wrap { min-height: 240px; }
+      .emblem { width: 165px; }
+      .principles .section-heading { margin-bottom: 22px; }
+      .achievement { grid-template-columns: 1fr; }
+      .achievement-photo { min-height: 290px; }
+      .achievement-copy { padding: 25px 22px 27px; }
+      .achievement-copy h3 { font-size: 23px; }
+      .video-grid { grid-template-columns: 1fr; }
+      .video-frame { min-height: 240px; aspect-ratio: 4 / 3; }
+      .video-caption { align-items: flex-start; flex-direction: column; padding: 17px 18px 20px; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 150px; gap: 9px; }
+      .gallery figure:first-child { grid-column: span 2; grid-row: auto; }
+      .gallery figcaption { padding: 30px 11px 11px; font-size: 10px; }
+      .structure-grid { grid-template-columns: 1fr 1fr; }
+      .structure-poster { min-height: 560px; }
+      .structure-poster-title { margin-bottom: 26px; font-size: 26px; }
+      .structure-row { grid-template-columns: 1fr; gap: 10px; }
+      .structure-person { min-height: 86px; }
+      .role { min-height: 135px; padding: 18px 14px; }
+      .role h3 { font-size: 12px; }
+      .social-band { align-items: flex-start; flex-direction: column; padding-block: 28px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#beranda" aria-label="Hizbul Wathan MA 1 Paciran, beranda">
+        <img class="brand-mark" src="https://himsa.web.id/core/views/ca455177a9/himsa/assets/img/logo-hw.webp" alt="">
+        <span><span class="brand-name">HIZBUL WATHAN</span><span class="brand-sub">MA 1 PACIRAN · DEWAN KERABAT</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#qabilah">Qabilah</a>
+        <a href="#janji">Janji Pandu</a>
+        <a href="#prestasi">Kegiatan</a>
+        <a href="#struktur">Struktur</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="searchToggle" aria-label="Buka pencarian" title="Cari bagian"><i class="icon-search"></i></button>
+        <button class="icon-button" id="themeToggle" aria-label="Ganti tema" title="Ganti tema"><i class="icon-sun"></i></button>
+        <button class="icon-button menu-button" id="menuToggle" aria-label="Buka menu" aria-expanded="false" title="Menu"><i class="icon-menu"></i></button>
+      </div>
+    </div>
+    <div class="shell search-panel" id="searchPanel">
+      <label class="search-wrap"><i class="icon-search"></i><input id="siteSearch" type="search" placeholder="Cari qabilah, janji, prestasi..." aria-label="Cari isi halaman"></label>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell hero" id="beranda" data-searchable="beranda hizbul wathan kepanduan fastabiqul khairat">
+      <div class="hero-copy">
+        <span class="eyebrow">Gerakan Kepanduan Islam</span>
+        <h1>Menjadi pandu.<br><span>Berlomba dalam kebaikan.</span></h1>
+        <p class="hero-lead">Hizbul Wathan MA 1 Paciran menempa jiwa kepemimpinan, keterampilan alam terbuka, dan pengabdian dalam semangat fastabiqul khairat.</p>
+        <div class="verse"><strong lang="ar" dir="rtl">فَاسْتَبِقُوا الْخَيْرَاتِ</strong><small>“Maka berlomba-lombalah dalam kebaikan.” · QS. Al-Baqarah: 148</small></div>
+        <div class="hero-actions">
+          <a class="button" href="#qabilah">Kenali Qabilah <i class="icon-arrow-down-right"></i></a>
+          <a class="button secondary" href="#galeri">Lihat Kegiatan <i class="icon-arrow-down-right"></i></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Dokumentasi kegiatan pandu Hizbul Wathan">
+        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1400&q=85" alt="Sekelompok pendaki berjalan bersama di alam terbuka" fetchpriority="high">
+        <div class="image-caption"><div><strong>Dewan Kerabat</strong><span>Berani, terampil, dan bermanfaat</span></div><span class="caption-icon"><i class="icon-compass"></i></span></div>
+      </div>
+    </section>
+
+    <section class="quick-facts" aria-label="Sekilas Hizbul Wathan">
+      <div class="shell facts-grid">
+        <div class="fact"><i class="icon-sun"></i><div><strong>Fastabiqul Khairat</strong><span>Semangat berlomba dalam kebajikan</span></div></div>
+        <div class="fact"><i class="icon-users-round"></i><div><strong>Dewan Kerabat</strong><span>Tumbuh dalam kebersamaan</span></div></div>
+        <div class="fact"><i class="icon-shield-check"></i><div><strong>Janji Pandu</strong><span>Iman, disiplin, dan pengabdian</span></div></div>
+        <div class="fact"><i class="icon-mountain"></i><div><strong>Siap Bertugas</strong><span>Terampil di alam dan masyarakat</span></div></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="qabilah" data-searchable="qabilah putra putri pandu">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">Bertumbuh bersama</span><h2>Satu gerakan,<br>tumbuh dalam kebaikan.</h2></div>
+        <p>Pandu putra dan putri belajar memimpin, bekerja sama, dan mengabdi dengan semangat fastabiqul khairat.</p>
+      </div>
+      <div class="qabilah-grid">
+        <article class="qabilah reveal"><div class="qabilah-top"><span class="qabilah-number">PANDU · PUTRA</span><span class="qabilah-icon"><i class="icon-mountain"></i></span></div><div><h3>Pandu Tangguh</h3><p>Mengasah ketangkasan lapangan, navigasi, kepemimpinan tim, dan kesiapsiagaan.</p><span class="qabilah-label">Ketangguhan · Keteladanan · Bela Negara</span></div></article>
+        <article class="qabilah reveal"><div class="qabilah-top"><span class="qabilah-number">PANDU · PUTRI</span><span class="qabilah-icon"><i class="icon-flower-2"></i></span></div><div><h3>Pandu Mandiri</h3><p>Membangun kecakapan pertolongan pertama, pengelolaan perkemahan, dan karya kreatif.</p><span class="qabilah-label">Kemandirian · Kepedulian · Karya</span></div></article>
+      </div>
+    </section>
+
+    <section class="principles" id="janji" data-searchable="janji undang-undang pandu hizbul wathan iman menolong taat">
+      <div class="shell section principles-inner">
+        <div class="emblem-wrap reveal"><div class="emblem"><img src="https://himsa.web.id/core/views/ca455177a9/himsa/assets/img/logo-hw.webp" alt="Lambang Hizbul Wathan"></div></div>
+        <div class="reveal">
+          <div class="section-heading"><span class="eyebrow">Pegangan setiap pandu</span><h2>Janji yang dijaga dalam tindakan.</h2><p>Kode kehormatan HW menuntun pandu untuk beribadah, menolong sesama, dan memegang teguh undang-undang.</p></div>
+          <ol class="promise-list">
+            <li><div><strong>Setia kepada Allah SWT</strong><span>Menjalankan kewajiban dengan ikhlas dan sungguh-sungguh.</span></div></li>
+            <li><div><strong>Menolong siapa saja semampunya</strong><span>Menghadirkan manfaat bagi teman, keluarga, dan masyarakat.</span></div></li>
+            <li><div><strong>Mematuhi Undang-Undang Pandu HW</strong><span>Menjaga kehormatan diri melalui disiplin dan tanggung jawab.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="prestasi" data-searchable="kegiatan kepanduan latihan perkemahan karya pandu">
+      <div class="section-heading reveal"><div><span class="eyebrow">Kegiatan kepanduan</span><h2>Perkajum MA 1 Paciran.</h2></div><p>Perkajum menjadi ruang bagi Dewan Kerabat untuk berlatih bersama, memperkuat kerja sama, dan mengembangkan kepemimpinan.</p></div>
+      <article class="achievement reveal">
+        <div class="achievement-photo"><img src="foto%20website/Screenshot_5.png" alt="Kegiatan Perkajum PI MA 1 Paciran" loading="lazy"></div>
+        <div class="achievement-copy"><span class="tag">Perkajum · MA 1 Paciran</span><h3>Latihan rutin, kekompakan regu.</h3><p>Kegiatan Perkajum Dewan Kerabat membiasakan anggota untuk disiplin, bertanggung jawab, saling menolong, dan siap melaksanakan tugas kepanduan.</p><div class="award-list"><div class="award"><strong>Kedisiplinan</strong><span>Latihan dan evaluasi rutin</span></div><div class="award"><strong>Kepemimpinan</strong><span>Kerja sama dan pengambilan inisiatif</span></div></div><a class="social-link" style="margin-top:24px" href="https://www.instagram.com/p/DddCZTkmnWa/" target="_blank" rel="noreferrer">Lihat kegiatan Perkajum <i class="icon-arrow-up-right"></i></a></div>
+      </article>
+
+      <article class="achievement reveal" style="margin-top:18px">
+        <div class="achievement-photo"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Pandu mengikuti kegiatan syarat kenaikan tingkat" loading="lazy"></div>
+        <div class="achievement-copy"><span class="tag">Kenaikan Tingkat · Dewan Kerabat</span><h3>Syarat kenaikan tingkat.</h3><p>Kegiatan dan materi yang harus dilaksanakan sebagai tahapan penilaian sebelum pandu naik ke tingkat berikutnya. Setiap tahapan menilai kecakapan, keterampilan, tanggung jawab, dan pengabdian anggota.</p><div class="award-list"><div class="award"><strong>Uji Kecakapan</strong><span>Keterampilan kepanduan</span></div><div class="award"><strong>Bukti Pengabdian</strong><span>Aktivitas dan kontribusi anggota</span></div></div><a class="social-link" style="margin-top:24px" href="https://www.instagram.com/p/Damhc9jGmIk/" target="_blank" rel="noreferrer">Lihat kegiatan kenaikan tingkat <i class="icon-arrow-up-right"></i></a></div>
+      </article>
+    </section>
+
+    <section class="section shell" id="video" style="padding-top:0" data-searchable="video dokumentasi kegiatan facebook">
+      <div class="section-heading reveal"><div><span class="eyebrow">Dokumentasi video</span><h2>Aktivitas melalui rekaman.</h2></div><p>Saksikan dokumentasi kegiatan melalui video resmi yang ditampilkan langsung dari Facebook.</p></div>
+      <div class="video-grid reveal">
+        <div class="video-feature">
+          <div class="video-frame">
+            <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fv%2F1KAzift43Q%2F&show_text=false&autoplay=false&width=1280&height=720" title="Video kegiatan Hizbul Wathan MA 1 Paciran" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-caption"><div><strong>Video Kegiatan HW MA 1 Paciran</strong><span>Dokumentasi resmi dari Facebook</span></div><a class="social-link" href="https://www.facebook.com/share/v/1KAzift43Q/" target="_blank" rel="noreferrer">Buka di Facebook <i class="icon-arrow-up-right"></i></a></div>
+        </div>
+        <div class="video-feature">
+          <div class="video-frame">
+            <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fr%2F19rk7ooy2u%2F&show_text=false&autoplay=false&width=1280&height=720" title="Video kegiatan LYANTARA CAMP" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-caption"><div><strong>LYANTARA CAMP</strong><span>Dokumentasi kegiatan HW MA 1 Paciran</span></div><a class="social-link" href="https://www.facebook.com/share/r/19rk7ooy2u/" target="_blank" rel="noreferrer">Buka di Facebook <i class="icon-arrow-up-right"></i></a></div>
+        </div>
+        <div class="video-feature">
+          <div class="video-frame">
+            <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fv%2F1CLuyQvpJr%2F&show_text=false&autoplay=false&width=1280&height=720" title="Video kegiatan LYCANTARA CAMP PUTRA" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-caption"><div><strong>LYCANTARA CAMP PUTRA</strong><span>Dokumentasi kegiatan pandu putra HW MA 1 Paciran</span></div><a class="social-link" href="https://www.facebook.com/share/v/1CLuyQvpJr/" target="_blank" rel="noreferrer">Buka di Facebook <i class="icon-arrow-up-right"></i></a></div>
+        </div>
+        <div class="video-feature">
+          <div class="video-frame">
+            <iframe src="https://www.instagram.com/reel/DgmDKaiTUy3/embed/captioned/" title="Instagram Reel OPEN RECRUITMEN DEWAN KERABAT" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-caption"><div><strong>OPEN RECRUITMEN DEWAN KERABAT</strong><span>Informasi pendaftaran Dewan Kerabat HW MA 1 Paciran</span></div><a class="social-link" href="https://www.instagram.com/reel/DgmDKaiTUy3/" target="_blank" rel="noreferrer">Buka di Instagram <i class="icon-arrow-up-right"></i></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="galeri" style="padding-top:0" data-searchable="galeri dokumentasi kegiatan latihan perkemahan">
+      <div class="section-heading reveal"><div><span class="eyebrow">Cerita dari lapangan</span><h2>Jejak kegiatan pandu.</h2></div><p>Latihan, pertemuan, dan upacara menjadi bagian dari perjalanan belajar bersama.</p></div>
+      <div class="gallery reveal">
+        <figure><img src="foto%20website/Screenshot_5.png" alt="Pelaksanaan Perkajum PI" loading="lazy"><figcaption>Pelaksanaan Perkajum PI</figcaption></figure>
+        <figure><img src="foto%20website/Screenshot_6.png" alt="Dewan Kerabat dalam kegiatan Perkajum" loading="lazy"><figcaption>Dewan Kerabat berlatih bersama</figcaption></figure>
+        <figure><img src="foto%20website/Screenshot_7.png" alt="Dokumentasi kelompok Perkajum PI" loading="lazy"><figcaption>Dokumentasi Perkajum PI</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="structure" id="struktur" data-searchable="struktur dewan kerabat pembina qabilah kepanduan kegiatan media">
+      <div class="shell section">
+        <div class="section-heading reveal"><div><span class="eyebrow">Pelantikan Dewan Kerabat</span><h2>STRUKTUR DEWAN KERABAT</h2></div><p>Susunan pengurus Dewan Kerabat yang bekerja bersama untuk mengelola kegiatan, pembinaan, dan pengabdian pandu.</p></div>
+        <div class="structure-poster reveal">
+          <div class="structure-poster-inner">
+            <h3 class="structure-poster-title">STRUKTUR DEWAN KERABAT</h3>
+            <img src="foto%20website/Screenshot_4.png" alt="Poster struktur Dewan Kerabat" loading="lazy" style="width:min(320px,70%);display:block;margin:-18px auto 20px;border-radius:4px;box-shadow:0 14px 34px rgba(27,55,39,.18)">
+            <div class="structure-row">
+              <div class="structure-person"><strong>Ketua Umum PA</strong><span>M. Kholif Mandala Putra</span></div>
+              <div class="structure-person"><strong>Sekretaris Umum PA</strong><span>M. Azzam Al Fikri</span></div>
+              <div class="structure-person"><strong>Bendahara Umum PA</strong><span>M. Neil Irsyad Aufa</span></div>
+            </div>
+            <div class="structure-person structure-secretary"><strong>Sekretaris Umum PA</strong><span>M. Azzam Al Fikri (Ibnu Mas'ud)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell social-band" data-searchable="instagram media sosial dokumentasi">
+      <div><h2>Hizbul Wathan MA 1 Paciran.</h2><p>Beriman, berilmu, terampil, dan siap berlomba dalam kebaikan.</p></div>
+      <a class="button secondary" href="#beranda"><i class="icon-sun"></i>Fastabiqul khairat</a>
+    </section>
+  </main>
+
+  <footer class="shell footer"><div class="footer-inner"><a class="footer-brand" href="#beranda">HIZBUL WATHAN · MA 1 PACIRAN</a><span>Fastabiqul khairat · Berlomba-lomba dalam kebajikan</span><span>&copy; <span id="year"></span> Gerakan Kepanduan Hizbul Wathan</span></div></footer>
+  <button class="back-top" id="backTop" aria-label="Kembali ke atas" title="Kembali ke atas"><i class="icon-arrow-up"></i></button>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const searchToggle = document.getElementById('searchToggle');
+    const searchPanel = document.getElementById('searchPanel');
+    const searchInput = document.getElementById('siteSearch');
+    const searchable = [...document.querySelectorAll('[data-searchable]')];
+    const backTop = document.getElementById('backTop');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.innerHTML = `<i class="icon-${isOpen ? 'x' : 'menu'}"></i>`;
+    });
+    navLinks.addEventListener('click', event => {
+      if (event.target.closest('a')) {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '<i class="icon-menu"></i>';
+      }
+    });
+    searchToggle.addEventListener('click', () => {
+      searchPanel.classList.toggle('open');
+      if (searchPanel.classList.contains('open')) searchInput.focus();
+      else searchInput.value = '';
+      searchable.forEach(section => section.hidden = false);
+    });
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLocaleLowerCase('id');
+      searchable.forEach(section => {
+        section.hidden = query.length > 0 && !section.dataset.searchable.toLocaleLowerCase('id').includes(query);
+      });
+    });
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const dark = document.body.classList.contains('dark');
+      document.getElementById('themeToggle').innerHTML = `<i class="icon-${dark ? 'moon' : 'sun'}"></i>`;
+      document.getElementById('themeToggle').setAttribute('aria-label', dark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap');
+    });
+    window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 420), { passive: true });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
