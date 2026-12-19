@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Aura - Aesthetic QR Generator</title>
+    <meta name="description" content="Buat kode QR yang cantik dan minimalis dengan mudah.">
+    
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+    
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary: #18181b;
+            --accent: #6366f1;
+            --background: #fafafa;
+            --card: #ffffff;
+            --muted: #f4f4f5;
+            --secondary: #6366f1;
+        }
+    }
+
+    @layer base {
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            @apply bg-[var(--background)] text-[var(--primary)] antialiased font-sans;
+        }
+    }
+
+    @layer components {
+        .glass-card {
+            @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl rounded-3xl;
+        }
+        .btn-primary {
+            @apply px-6 py-3 bg-[var(--primary)] text-white rounded-2xl font-medium transition-all hover:opacity-90 active:scale-95 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+        }
+        .input-minimal {
+            @apply w-full px-4 py-3 bg-[var(--muted)] border border-transparent rounded-2xl focus:ring-2 focus:ring-[var(--accent)] focus:bg-white outline-none transition-all;
+        }
+        .section-title {
+            @apply text-3xl font-bold tracking-tight mb-4;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <!-- Shared Components -->
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/Footer.js"></script>
+    <!-- Page Specific Components -->
+    <script type="text/babel" src="components/ColorPicker.js"></script>
+    <script type="text/babel" src="components/QRGenerator.js"></script>
+    <script type="text/babel" src="components/History.js"></script>
+    <script type="text/babel" src="components/Features.js"></script>
+    <!-- Entry Point -->
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>

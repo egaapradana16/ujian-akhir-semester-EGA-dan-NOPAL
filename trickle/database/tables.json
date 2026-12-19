@@ -1,0 +1,31 @@
+[
+  {
+    "name": "qr_history",
+    "fields": [
+      {
+        "name": "content",
+        "type": "text",
+        "description": "Konten atau URL yang diubah menjadi QR",
+        "options": null
+      },
+      {
+        "name": "color_dark",
+        "type": "text",
+        "description": "Warna utama QR",
+        "options": null
+      },
+      {
+        "name": "color_light",
+        "type": "text",
+        "description": "Warna latar belakang QR",
+        "options": null
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "description": "Ukuran QR dalam pixel",
+        "options": null
+      }
+    ]
+  }
+]
